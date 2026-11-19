@@ -2,13 +2,13 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import api from "@/lib/axios";
-import PageBanner, { PageBannerSkeleton } from "@/components/services/Hero"; 
+import PageBanner, { PageBannerSkeleton } from "@/components/services/Hero";
 import ServiceDetail, { ServiceDetailSkeleton } from "@/components/services/ServiceDetail";
-import GallerySlider from "@/components/services/GallerySlider"; 
-import Expertise from "@/components/home/Expertise";
+import GallerySlider from "@/components/services/GallerySlider";
 import CallToAction from "@/components/home/CalltoAction";
-import WhyChooseUs from "@/components/home/WhyChooseUs";
 
+import ServiceWhyChooseUs, { ApiWhyChooseUs } from "@/components/services/ServiceWhychooseUs";
+import ServiceExpertise, { ApiExpertise } from "@/components/services/ServiceExpertise";
 
 const IMAGE_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "";
 
@@ -27,6 +27,8 @@ type ApiService = {
     description?: string;
     images?: { url: string; alt?: string }[];
   };
+  expertise?: ApiExpertise;
+  whyChooseUs?: ApiWhyChooseUs;
 };
 
 type ServiceData = {
@@ -38,6 +40,8 @@ type ServiceData = {
   };
   detail: { title: string; paragraphs: string[] };
   gallery: { src: string; alt: string }[];
+  expertise: ApiExpertise | null;
+  whyChooseUs: ApiWhyChooseUs | null;
 };
 
 function resolveImage(path?: string): string {
@@ -72,6 +76,9 @@ function mapService(data: ApiService | ApiService[], fallbackSlug: string): Serv
     gallery: (content?.images || [])
       .filter((img) => img?.url)
       .map((img) => ({ src: resolveImage(img.url), alt: img.alt || content?.title || "Service image" })),
+    // null = "data provided but empty" -> components show fallback and do NOT fetch /home-page
+    expertise: doc?.expertise ?? null,
+    whyChooseUs: doc?.whyChooseUs ?? null,
   };
 }
 
@@ -136,9 +143,9 @@ export default function ServicePage() {
       />
       <ServiceDetail title={data.detail.title} paragraphs={data.detail.paragraphs} />
       {data.gallery.length > 0 && <GallerySlider key={data.slug} images={data.gallery} />}
-      <Expertise />
+      <ServiceExpertise key={`expertise-${data.slug}`} data={data.expertise} />
       <CallToAction />
-      <WhyChooseUs />
+      <ServiceWhyChooseUs key={`why-${data.slug}`} data={data.whyChooseUs} />
     </main>
   );
 }
