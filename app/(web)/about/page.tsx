@@ -1,3 +1,5 @@
+import AboutExpertise from "@/components/about/AboutExpertise";
+import AboutWhyChooseUs from "@/components/about/AboutWhyChooseUs";
 import AboutIntro from "@/components/about/BuiltProgress";
 import AboutBanner from "@/components/about/Hero";
 import CallToAction from "@/components/home/CalltoAction";
@@ -11,9 +13,9 @@ export default function AboutPage() {
 <AboutBanner />
 
 <AboutIntro/>
-<Expertise/>
+<AboutExpertise/>
 <CallToAction/>
-<WhyChooseUs/>
+<AboutWhyChooseUs/>
 
   
     </main>
