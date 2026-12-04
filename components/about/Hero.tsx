@@ -28,7 +28,7 @@ type BannerData = {
 };
 
 const FALLBACK_BANNER: BannerData = {
-  title: "Who We Are",
+  title: "Best Construction Company In Saudi Arabia",
   image: "/images/about/hero-banner.jpg",
   breadcrumbs: [
     { label: "Home", href: "/" },
