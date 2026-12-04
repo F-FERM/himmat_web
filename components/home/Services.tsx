@@ -333,9 +333,9 @@ function Services() {
           <p className="text-[15px] font-medium sm:text-base lg:text-[17px]">
             {heading.tagline}
           </p>
-          <h2 className="mt-2.5 max-w-[680px] text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] sm:text-3xl md:text-4xl xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
+          <h3 className="mt-2.5 max-w-[680px] text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] sm:text-3xl md:text-4xl xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
             {heading.title}
-          </h2>
+          </h3>
         </div>
 
         {/* Slider */}
