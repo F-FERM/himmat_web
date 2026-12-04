@@ -52,7 +52,7 @@ type Slide = {
 const FALLBACK_SLIDES: Slide[] = [
   {
     image: "/images/home/Hero1.jpg",
-    imageAlt: "Engineering & Construction Excellence",
+    imageAlt: "Best equipment rental company in saudi",
     subtitle: "Integrated Project Solutions",
     title: "Engineering & Construction Excellence",
     description:
