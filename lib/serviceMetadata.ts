@@ -52,7 +52,7 @@ export const SERVICE_META_MAP: Record<string, ServiceMeta> = {
     title: "Best Ship Safety Management in Dubai | CLIO Maritime",
     description:
       "Best Ship Safety Management in Dubai,offering reliable safety systems, vessel compliance,risk management and professional maritime solutions for shipowners",
-    canonical: "https://www.himmat.com.sam.sam.sa/services/mep-works",
+    canonical: "https://www.himmat.com.sa/services/mep-works",
     h1: "MEP Contracting Work In Saudi Arabia",
     detailTitle: "Delivering The Support Every Project Needs",
     ctaTitle: "Delivering Excellence Beyond Every Expectation",
@@ -65,7 +65,7 @@ export const SERVICE_META_MAP: Record<string, ServiceMeta> = {
     title: "Best Manpower Supply Company in Saudi Arabia | Himmat",
     description:
       "the best manpower supply company in Saudi Arabia? Himmat provides skilled and reliable workforce solutions to support construction and industrial projects.",
-    canonical: "https://www.himmat.com.sam.sam.sa/services/manpower-supply",
+    canonical: "https://www.himmat.com.sa/services/manpower-supply",
     h1: "Best Manpower Supply Company In Saudi",
     detailTitle: "Delivering The Support Every Project Needs",
     ctaTitle: "Delivering Excellence Beyond Every Expectation",
