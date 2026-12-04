@@ -13,19 +13,19 @@ export const metadata: Metadata = {
   description:
     "Looking for the best equipment rental company in Saudi Arabia? Get reliable equipment rental solutions with quality machinery and flexible rental options.",
   alternates: {
-    canonical: "https://himmat.com.sa/",
+    canonical: "https://www.himmat.com.sa/",
   },
   openGraph: {
     type: "website",
     title: "Best Equipment Rental Company in Saudi Arabia | Himmat",
     description:
       "Looking for reliable equipment rental in Saudi Arabia? Himmat provides quality machinery and flexible rental solutions for construction and industrial projects.",
-    url: "https://himmat.com.sa/",
+    url: "https://www.himmat.com.sa/",
     siteName: "Himmat Contracting Company",
     locale: "en_US",
     images: [
       {
-        url: "https://himmat.com.sa/assets/images/og-image.jpg",
+        url: "https://www.himmat.com.sa/assets/images/og-image.jpg",
         alt: "Himmat Equipment Rental Services in Saudi Arabia",
       },
     ],

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://himmat.com.sa/sitemap.xml
+Sitemap: https://www.himmat.com.sa/sitemap.xml

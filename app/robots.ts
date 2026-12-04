@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://himmat.com.sa/sitemap.xml",
+    sitemap: "https://www.himmat.com.sa/sitemap.xml",
   };
 }

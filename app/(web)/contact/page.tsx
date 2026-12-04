@@ -7,14 +7,14 @@ export const metadata: Metadata = {
   description:
     "Get in touch with Himmat Contracting Company for equipment rental, construction engineering, manpower supply, and industrial solutions in Saudi Arabia.",
   alternates: {
-    canonical: "https://himmat.com.sa/contact",
+    canonical: "https://www.himmat.com.sa/contact",
   },
   openGraph: {
     type: "website",
     title: "Contact Us | Himmat Contracting Company",
     description:
       "Get in touch with Himmat Contracting Company for equipment rental, construction engineering, manpower supply, and industrial solutions in Saudi Arabia.",
-    url: "https://himmat.com.sa/contact",
+    url: "https://www.himmat.com.sa/contact",
     siteName: "Himmat Contracting Company",
     locale: "en_US",
   },

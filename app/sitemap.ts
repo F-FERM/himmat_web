@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://himmat.com.sa";
+const BASE_URL = "https://www.himmat.com.sa";
 
 const SERVICE_SLUGS = [
   "equipment-rental",
