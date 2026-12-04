@@ -127,7 +127,13 @@ function CallToActionSkeleton() {
   );
 }
 
-function CallToAction() {
+type CallToActionProps = {
+  headingTag?: "h2" | "h3" | "h4" | "h5";
+  overrideTitle?: string;
+  overrideSubtitle?: string;
+};
+
+function CallToAction({ headingTag = "h2", overrideTitle, overrideSubtitle }: CallToActionProps) {
   const { ref, inView } = useInView<HTMLHeadingElement>();
 
   const [content, setContent] = useState<CtaContent | null>(null);
@@ -153,6 +159,10 @@ function CallToAction() {
 
   if (loading || !content) return <CallToActionSkeleton />;
 
+  const displaySubtitle = overrideSubtitle || content.subtitle;
+  const displayTitle = overrideTitle || content.title;
+  const HeadingTag = headingTag;
+
   return (
     <section className={`${manrope.className} ${SECTION}`}>
       {/* Background image + dark overlay */}
@@ -172,11 +182,11 @@ function CallToAction() {
       <div className={INNER}>
         {/* Static */}
         <p className="text-[15px] sm:text-lg 2xl:text-[clamp(17px,1vw,20px)]">
-          {content.subtitle}
+          {displaySubtitle}
         </p>
 
         {/* Slide-in headline */}
-        <h2
+        <HeadingTag
           ref={ref}
           className={`mt-5 max-w-[18em] text-[28px] font-medium leading-[1.2] tracking-[-0.02em] sm:mt-7 sm:text-4xl sm:leading-[1.16] md:text-5xl xl:text-[52px] 2xl:text-[clamp(48px,2.93vw,58px)]
                       transition-all duration-1000 ease-out
@@ -187,8 +197,8 @@ function CallToAction() {
                           : "-translate-x-10 opacity-0 sm:-translate-x-24"
                       }`}
         >
-          {content.title}
-        </h2>
+          {displayTitle}
+        </HeadingTag>
 
         {/* Static button */}
         <div className="mt-8 sm:mt-11">

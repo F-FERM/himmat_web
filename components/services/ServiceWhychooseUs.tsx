@@ -194,7 +194,21 @@ function WhyChooseUsSkeleton() {
  *  - object     -> use it (service page usage: <WhyChooseUs data={service.whyChooseUs} />)
  *  - null       -> provided but empty -> show fallback, no fetch
  */
-function ServiceWhyChooseUs({ data: provided }: { data?: ApiWhyChooseUs | null }) {
+type ServiceWhyChooseUsProps = {
+  data?: ApiWhyChooseUs | null;
+  headingTag?: "h2" | "h3" | "h4" | "h5" | "h6";
+  overrideTagline?: string;
+  overrideTitle?: string;
+  skillHeadingTags?: ("h2" | "h3" | "h4" | "h5" | "h6")[];
+};
+
+function ServiceWhyChooseUs({
+  data: provided,
+  headingTag = "h5",
+  overrideTagline,
+  overrideTitle,
+  skillHeadingTags,
+}: ServiceWhyChooseUsProps) {
   const { ref, inView } = useInView<HTMLDivElement>();
   const { ref: barsRef, inView: barsInView } = useInView<HTMLDivElement>(
     "0px 0px -15% 0px",
@@ -255,6 +269,10 @@ function ServiceWhyChooseUs({ data: provided }: { data?: ApiWhyChooseUs | null }
   const base =
     "transition-all duration-1000 ease-out motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:transition-none";
 
+  const HeadingTag = headingTag;
+  const displayTagline = overrideTagline || tagline;
+  const displayTitle = overrideTitle || title;
+
   return (
     <section className={`${manrope.className} ${SECTION}`}>
       <div className="mx-auto max-w-[1920px]">
@@ -290,12 +308,12 @@ function ServiceWhyChooseUs({ data: provided }: { data?: ApiWhyChooseUs | null }
             } 2xl:pl-[12.3%]`}
           >
             <p className="text-[15px] font-medium text-[#DAA732] sm:text-base lg:text-[17px] 2xl:text-[clamp(15px,0.89vw,17px)]">
-              {tagline}
+              {displayTagline}
             </p>
 
-            <h2 className="mt-2.5 text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#195992] sm:text-3xl md:text-4xl lg:text-[32px] xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
-              {title}
-            </h2>
+            <HeadingTag className="mt-2.5 text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#195992] sm:text-3xl md:text-4xl lg:text-[32px] xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
+              {displayTitle}
+            </HeadingTag>
 
             <p className="mt-4 max-w-[700px] text-sm font-medium leading-[1.6] text-[#666666] sm:mt-6 sm:text-[15px] sm:leading-[1.5] 2xl:text-[clamp(14px,0.784vw,15px)]">
               {description}
@@ -303,11 +321,16 @@ function ServiceWhyChooseUs({ data: provided }: { data?: ApiWhyChooseUs | null }
 
             {/* Progress bars */}
             <div ref={barsRef} className="mt-8 flex flex-col gap-6 sm:mt-10 sm:gap-7">
-              {skills.map((skill) => (
-                <div key={skill.label}>
-                  <p className="text-base font-medium text-[#666666] sm:text-lg lg:text-xl">
-                    {skill.label}
-                  </p>
+              {skills.map((skill, index) => {
+                const SkillTag =
+                  skillHeadingTags && skillHeadingTags[index]
+                    ? skillHeadingTags[index]
+                    : "p";
+                return (
+                  <div key={skill.label}>
+                    <SkillTag className="text-base font-medium text-[#666666] sm:text-lg lg:text-xl">
+                      {skill.label}
+                    </SkillTag>
 
                   <div className={BAR_TRACK}>
                     <div
@@ -331,7 +354,8 @@ function ServiceWhyChooseUs({ data: provided }: { data?: ApiWhyChooseUs | null }
                     </span>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

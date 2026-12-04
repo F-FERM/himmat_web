@@ -214,38 +214,41 @@ function Expertise() {
             <p className="text-[15px] font-medium text-[#DAA732] sm:text-base lg:text-[17px] 2xl:text-[clamp(15px,0.89vw,17px)]">
               {heading.tagline}
             </p>
-            <h2 className="mt-2.5 max-w-[16em] text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#195992] sm:max-w-[11em] sm:text-3xl md:text-4xl lg:text-[32px] xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
+            <h4 className="mt-2.5 max-w-[16em] text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#195992] sm:max-w-[11em] sm:text-3xl md:text-4xl lg:text-[32px] xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
               {heading.title}
-            </h2>
+            </h4>
           </div>
 
           {/* ---------- Items ---------- */}
           <div className={ITEMS_GRID}>
-            {items.map((item, i) => (
-              <div
-                key={`${item.icon}-${i}`}
-                className={`${base} ${inView ? shown : hidden} 2xl:pr-[20%]`}
-                style={{ transitionDelay: inView ? `${200 + i * 150}ms` : "0ms" }}
-              >
-                {item.icon && (
-                  <Image
-                    src={item.icon}
-                    alt={item.title}
-                    width={64}
-                    height={64}
-                    unoptimized
-                    className="h-14 w-auto object-contain sm:h-16"
-                  />
-                )}
+            {items.map((item, i) => {
+              const ItemHeading = i === 0 ? "h5" : "h6";
+              return (
+                <div
+                  key={`${item.icon}-${i}`}
+                  className={`${base} ${inView ? shown : hidden} 2xl:pr-[20%]`}
+                  style={{ transitionDelay: inView ? `${200 + i * 150}ms` : "0ms" }}
+                >
+                  {item.icon && (
+                    <Image
+                      src={item.icon}
+                      alt={item.title}
+                      width={64}
+                      height={64}
+                      unoptimized
+                      className="h-14 w-auto object-contain sm:h-16"
+                    />
+                  )}
 
-                <h3 className="mt-5 text-lg font-medium text-[#111] sm:mt-7 sm:text-xl lg:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm font-medium leading-[1.6] text-[#666666] sm:text-[15px] sm:leading-[1.5] 2xl:text-[clamp(14px,0.784vw,15px)]">
-                  {item.text}
-                </p>
-              </div>
-            ))}
+                  <ItemHeading className="mt-5 text-lg font-medium text-[#111] sm:mt-7 sm:text-xl lg:text-2xl">
+                    {item.title}
+                  </ItemHeading>
+                  <p className="mt-3 text-sm font-medium leading-[1.6] text-[#666666] sm:text-[15px] sm:leading-[1.5] 2xl:text-[clamp(14px,0.784vw,15px)]">
+                    {item.text}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

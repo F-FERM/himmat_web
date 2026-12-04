@@ -43,7 +43,7 @@ const FALLBACK_CONTENT: IntroContent = {
   label: "Himmat Contracting Company",
   title: "Built For Progress",
   image: "/images/about/builtprogress.jpg",
-  imageAlt: "Engineers reviewing site plans",
+  imageAlt: "best construction company in saudi arabia",
   value: 4,
   suffix: "+",
   counterLabel: "Years Of Experience",

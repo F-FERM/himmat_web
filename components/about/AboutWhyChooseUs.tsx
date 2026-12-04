@@ -51,7 +51,7 @@ const FALLBACK_HEADING = {
   description:
     "Construction, machinery rental, and manpower solutions are available throughout Saudi Arabia by Himmat. As the best construction company in Saudi Arabia, we focus on quality, safety, coordination, and project completion.",
   image: "/images/about/about-why-choose-us.jpg",
-  imageAlt: "Safety Handshake",
+  imageAlt: "best construction company in saudi arabia",
 };
 
 const BAR_DURATION_MS = 1600;
@@ -299,9 +299,9 @@ function AboutWhyChooseUs() {
               {tagline}
             </p>
 
-            <h2 className="mt-2.5 text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#195992] sm:text-3xl md:text-4xl lg:text-[32px] xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
+            <h4 className="mt-2.5 text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#195992] sm:text-3xl md:text-4xl lg:text-[32px] xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
               {title}
-            </h2>
+            </h4>
 
             <p className="mt-4 max-w-[700px] text-sm font-medium leading-[1.6] text-[#666666] sm:mt-6 sm:text-[15px] sm:leading-[1.5] 2xl:text-[clamp(14px,0.784vw,15px)]">
               {description}
@@ -309,11 +309,13 @@ function AboutWhyChooseUs() {
 
             {/* Progress bars */}
             <div ref={barsRef} className="mt-8 flex flex-col gap-6 sm:mt-10 sm:gap-7">
-              {skills.map((skill) => (
-                <div key={skill.label}>
-                  <p className="text-base font-medium text-[#666666] sm:text-lg lg:text-xl">
-                    {skill.label}
-                  </p>
+              {skills.map((skill, index) => {
+                const SkillHeading = index === 0 ? "h5" : "h6";
+                return (
+                  <div key={skill.label}>
+                    <SkillHeading className="text-base font-medium text-[#666666] sm:text-lg lg:text-xl">
+                      {skill.label}
+                    </SkillHeading>
 
                   <div className={BAR_TRACK}>
                     <div
@@ -337,7 +339,8 @@ function AboutWhyChooseUs() {
                     </span>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
