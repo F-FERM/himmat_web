@@ -59,7 +59,7 @@ const FALLBACK_CONTENT: Content = {
     "We are committed to maintaining high standards of quality, safety, and efficiency in every service we provide. By combining industry expertise with careful planning and seamless coordination, we deliver dependable solutions that support projects from start to finish. Our focus on reliability, timely execution, and customer satisfaction enables us to build lasting partnerships while contributing to the successful completion of projects across diverse industries.",
   ],
   image: "/images/home/home-about.jpg",
-  imageAlt: "Himmat team on site",
+  imageAlt: "Best equipment rental company in saudi",
   href: "/about",
   buttonText: "Know More",
   vision: {
