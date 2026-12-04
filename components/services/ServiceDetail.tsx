@@ -8,19 +8,21 @@ const manrope = Manrope({
 type ServiceDetailProps = {
   title: string;
   paragraphs: string[];
+  headingTag?: "h2" | "h3" | "h4" | "h5";
 };
 
 const WRAPPER =
   "mx-auto w-full px-5 sm:px-8 lg:px-[8%] xl:px-[14%] 2xl:w-[58.2%] 2xl:max-w-[1113px] 2xl:px-0";
 const SECTION = "w-full bg-white py-12 sm:py-16 2xl:pb-[88px] 2xl:pt-[75px]";
 
-function ServiceDetail({ title, paragraphs }: ServiceDetailProps) {
+function ServiceDetail({ title, paragraphs, headingTag = "h2" }: ServiceDetailProps) {
+  const HeadingTag = headingTag;
   return (
     <section className={`${manrope.className} ${SECTION}`}>
       <div className={WRAPPER}>
-        <h2 className="break-words text-3xl font-semibold leading-[1.18] tracking-[-0.02em] text-[#195992] sm:text-4xl xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
+        <HeadingTag className="break-words text-3xl font-semibold leading-[1.18] tracking-[-0.02em] text-[#195992] sm:text-4xl xl:text-[38px] 2xl:text-[clamp(30px,2vw,40px)]">
           {title}
-        </h2>
+        </HeadingTag>
 
         <div className="mt-6 flex flex-col gap-3.5 text-[15px] font-medium leading-[1.5] text-[#666666] sm:mt-8 sm:text-justify 2xl:text-[clamp(14px,0.784vw,15px)]">
           {paragraphs.map((p, i) => (
